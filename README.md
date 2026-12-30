@@ -12,11 +12,19 @@ Yifei Shen's upgraded academic writing compiler & paper auditor (**50% Yifei Pea
 - **7-Lens Paper Audit**: Checks missing ablations (Kaiming Subtraction, Fair-Budget Orthogonality, Mechanistic Verification, Keyulu Extrapolation & Failures, Scaling & Systems Reality), Inter-Section Flow, and Minimal Theory Design (Yifei + Keyulu Xu paired Negative + Positive theorems).
 - **Local Style Linter**: Cross-platform [`style_lint.py`](./yifei-academic-style/scripts/style_lint.py) & Windows [`style_lint.ps1`](./yifei-academic-style/scripts/style_lint.ps1).
 
+### [`yuxin-chen-paper-craft/`](./yuxin-chen-paper-craft/)
+All-in-one **Yuxin Chen (UPenn)** writing, theorem, experiment, and diagram compiler for statistical theory, nonconvex optimization, online learning / game theory, and theoretical ML:
+- **15.8k Pre-AI Golden Corpus + 14 Concrete Few-Shot Exemplars**: Tagged by `[INTRO/SURPRISE]`, `[FORMULATION/METHOD]`, `[MAIN_RESULTS]`, `[PROOF_ARCH]`, and `[NUMERICAL]` across 5 Yuxin Chen papers, paired with Logic Card → Prose examples, authentic `Prior theory vs. our theory` Table 1 templates, and verbatim captions.
+- **Theorem & Proof Architecture Blueprint**: 5-rule Yuxin Chen Theorem formatting (`[\textsf{...}]` + `Fix/Suppose/Then` + `subequations` + hidden constants + post-theorem unpacking) and `Step 1 / Step 2 / Step 3` proof architecture.
+- **5-Slot Experiment Placement & Matplotlib Craft**: Intro Numerical Surprise, Main Results multi-norm/phase-transition plots, Lemma-level mechanism plots, 200-trial Q-Q calibration, and Discussion robustness checks.
+- **Authentic Intuition Diagrams (思路图) with Visual Refs**: Bundles 5 original Yuxin Chen conceptual diagram PDFs ([`resources/diagram_refs/`](./yuxin-chen-paper-craft/resources/diagram_refs/)) capturing his axis-free, diagonal-hatched blue, chunky dashed orange/crimson arrow visual DNA.
+- **Local Style Linter**: [`style_lint.ps1`](./yuxin-chen-paper-craft/scripts/style_lint.ps1) (strips LaTeX `table`/`figure`/`equation` environments automatically and checks active `We/our` agency).
+
 ## Quick Start
 
 1. **Agent Skill (Antigravity / Claude Code / Codex / Cursor)**:
-   Copy [`yifei-academic-style/`](./yifei-academic-style/) into your skills directory (e.g., `~/.gemini/config/skills/yifei-academic-style/` or `~/.claude/skills/yifei-academic-style/`).
+   Copy the desired skill folder (e.g., [`yifei-academic-style/`](./yifei-academic-style/) or [`yuxin-chen-paper-craft/`](./yuxin-chen-paper-craft/)) into your skills directory (e.g., `~/.gemini/config/skills/` or `~/.claude/skills/`).
 2. **Gemini Gem / ChatGPT Custom GPT**:
-   Paste [`yifei-academic-style/gem_gpt/system_instructions.md`](./yifei-academic-style/gem_gpt/system_instructions.md) into **Instructions** and upload [`yifei-academic-style/resources/yifei_xu_he_15k_corpus.txt`](./yifei-academic-style/resources/yifei_xu_he_15k_corpus.txt) into **Knowledge**.
+   Paste `SKILL.md` (or `gem_gpt/system_instructions.md`) into **Instructions** and upload the `resources/` corpus files into **Knowledge**.
 
-See [`yifei-academic-style/README.md`](./yifei-academic-style/README.md) for detailed instructions and Logic Card examples.
+See each skill's `README.md` for detailed instructions and Logic Card examples.
