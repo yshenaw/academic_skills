@@ -12,6 +12,11 @@ Yifei Shen's upgraded academic writing compiler & paper auditor (**50% Yifei Pea
 - **7-Lens Paper Audit**: Checks missing ablations (Kaiming Subtraction, Fair-Budget Orthogonality, Mechanistic Verification, Keyulu Extrapolation & Failures, Scaling & Systems Reality), Inter-Section Flow, and Minimal Theory Design (Yifei + Keyulu Xu paired Negative + Positive theorems).
 - **Local Style Linter**: Cross-platform [`style_lint.py`](./yifei-academic-style/scripts/style_lint.py) & Windows [`style_lint.ps1`](./yifei-academic-style/scripts/style_lint.ps1).
 
+### [`ml-figure-design/`](./ml-figure-design/)
+Publication-grade figure planning & visual craft guide fusing **Keyulu Xu + Bo Li + Kaiming He + Yifei Shen + Yuxin Chen**:
+- **8 Master Figure Archetypes** routed by paper genre: Counterexample Visuals (`GIN`), Computation-Graph Alignment (`Algorithmic Alignment`), 3-Color OOD Extrapolation, Concrete-Instance Routing (`Sparse MoE`), Geometric Proof Triptychs (`Yuxin Chen`), Concrete↔Abstract & Upgrade Stacks (`LLaVA-OneVision`), Trilemma Breakthroughs (`LMMs-Eval`), and Cognitive Ladders (`Video-MMMU`).
+- **5 Visual Craft Iron Laws** + Bold-Conclusion Caption formula + [`plot_template.py`](./ml-figure-design/scripts/plot_template.py) for vector PDF Matplotlib plots.
+
 ## Quick Start
 
 1. **Agent Skill (Antigravity / Claude Code / Codex / Cursor)**:
