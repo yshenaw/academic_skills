@@ -71,7 +71,9 @@ description: >-
 2. **Strict Dual-Font Typography (Zero Font Clash)**:
    - **All UI labels, panel titles, badges, axis labels**: clean modern sans-serif (`Helvetica Neue` / `Inter` / `Arial`, SemiBold `13–14px` titles, Medium `10–11px` labels).
    - **All mathematical variables & equations**: serif italic (`Times New Roman` / `STIX Two` / Computer Modern), always using **real sub/superscripts** (`<tspan baseline-shift="sub/super">` in SVG or `$x_i^2$` in LaTeX/Matplotlib)—never raw underscores (`λ_K`) or misaligned Unicode subscripts.
-3. **Concrete Instances Over Abstract Boxes**: Put real patches, 3 lines of code, a 4-node graph, or actual numbers inside the diagram—never empty buzzword boxes.
+3. **Visual Graphic, NOT a Text Flowchart (Zero Prose Sentences Inside Figures!)**:
+   - **Hard Ban**: Never put explanatory sentences, bullet lists, or "Key Insight / Takeaway" paragraphs inside a figure—all prose belongs strictly in `\caption{}`.
+   - **Use Visual Primitives**: Replace text boxes with real visual icons/thumbnails (waveforms, image patches, document icons, colored embedding vector bars, geometric trapezoid layers, clean graph nodes). Keep every in-figure text label to **1–3 words or a single math symbol** ($G$, $x_1$, $\tilde{\bm{L}}$).
 4. **One Idea Per Panel (`1×2` or `1×3` Horizontal Strips)**: Split complex stories into `(a)`, `(b)`, `(c)` reading left-to-right along your narrative chain (`Problem -> Mechanism -> Gain`).
 5. **Bold-Conclusion Self-Contained Captions**:
    - **Sentence 1 (Bold takeaway)**: `\textbf{One-sentence core conclusion that stands alone.}`

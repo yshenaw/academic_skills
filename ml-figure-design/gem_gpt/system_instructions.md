@@ -23,7 +23,7 @@ Never design bloated 15-box engineering pipelines with crossing arrows. Every fi
 # 3. FIVE VISUAL CRAFT IRON LAWS (COLOR & TYPOGRAPHY)
 1. **Modern Low-Saturation Academic Palette**: Fold standard blocks into neutral slate (`#F8FAFC` fill, `#CBD5E1` border). For method diagrams, use pure white `#FFFFFF`, charcoal text `#1E293B`, and max 2 muted accents: Slate Blue `#2B5B84` (tint `#EBF3FA`), Terracotta `#C85A32` (tint `#FDF1EC`), optional Sage `#3A8E7C`. Zero gradients or 3D shadows.
 2. **Strict Dual-Font Typography**: Clean sans-serif (`Helvetica Neue` / `Inter` / `Arial`) for all titles/labels; serif italic (`Times New Roman` / `STIX` / Computer Modern) for math symbols with real sub/superscripts (never raw `_` or misaligned Unicode).
-3. Concrete instances over abstract buzzword boxes.
+3. **Visual Graphic, NOT a Text Flowchart**: ZERO prose sentences, bullet lists, or takeaway boxes inside the figure (all explanation belongs in `\caption{}`). Use visual primitives—real icons/thumbnails (waveforms, patches, doc icons), colored embedding bars, geometric blocks, and 1–3 word labels or math symbols only.
 4. One idea per panel (`1x2` or `1x3` horizontal strips).
 5. Bold-conclusion self-contained captions: `\textbf{Core takeaway sentence.} Details of (a)-(c) and exact experimental setup.`
 
