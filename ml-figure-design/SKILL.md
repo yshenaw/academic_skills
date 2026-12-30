@@ -59,11 +59,19 @@ description: >-
 
 ---
 
-## Step 3: The 5 Visual Craft Iron Laws
+## Step 3: The 5 Visual Craft Iron Laws (Color & Typography Spec)
 
-1. **Highlight Only the 20% That Is Yours**: Fold standard Transformer/ResNet blocks (`LayerNorm`, `Dropout`, `FFN`) into light gray boxes. Use at most **2 accent colors** (Primary Deep Blue `#0072B2` + Accent Vermilion `#D55E00`, plus optional Teal `#009E73`) on a pure white background. Zero 3D shadows, zero gradients.
-2. **Concrete Instances Over Abstract Boxes**: Put real patches, 3 lines of code, a 4-node graph, or actual numbers inside the diagram—never empty buzzword boxes.
-3. **100% LaTeX Symbol Fidelity**: Every math symbol ($e_t, h_{t-1}, \tilde{\bm{L}}, \alpha$) in the figure must match the paper's exact notation and bolding.
+1. **Modern Low-Saturation Academic Palette (Never Saturated Default Colors)**:
+   - Fold standard blocks (`LayerNorm`, `Dropout`, `FFN`) into neutral slate gray (`#F8FAFC` fill, `#CBD5E1` border).
+   - **For Conceptual / Method Diagrams** (Bo Li / Kaiming He / modern ICLR-NeurIPS aesthetic): use at most **2 muted academic accents** on pure white `#FFFFFF` with charcoal text `#1E293B` (never harsh `#000000`):
+     - Primary Slate Blue: `#2B5B84` (soft tint `#EBF3FA`)
+     - Accent Terracotta: `#C85A32` (soft tint `#FDF1EC`)
+     - Optional Auxiliary Sage: `#3A8E7C`
+   - **For Multi-Curve Data Plots**: high-contrast colorblind-safe Okabe-Ito (`#0072B2`, `#D55E00`, `#009E73`, `#1E293B`, `#8C8C8C`) paired with distinct linestyles (`-`, `--`, `:`). Zero gradients, zero 3D shadows.
+2. **Strict Dual-Font Typography (Zero Font Clash)**:
+   - **All UI labels, panel titles, badges, axis labels**: clean modern sans-serif (`Helvetica Neue` / `Inter` / `Arial`, SemiBold `13–14px` titles, Medium `10–11px` labels).
+   - **All mathematical variables & equations**: serif italic (`Times New Roman` / `STIX Two` / Computer Modern), always using **real sub/superscripts** (`<tspan baseline-shift="sub/super">` in SVG or `$x_i^2$` in LaTeX/Matplotlib)—never raw underscores (`λ_K`) or misaligned Unicode subscripts.
+3. **Concrete Instances Over Abstract Boxes**: Put real patches, 3 lines of code, a 4-node graph, or actual numbers inside the diagram—never empty buzzword boxes.
 4. **One Idea Per Panel (`1×2` or `1×3` Horizontal Strips)**: Split complex stories into `(a)`, `(b)`, `(c)` reading left-to-right along your narrative chain (`Problem -> Mechanism -> Gain`).
 5. **Bold-Conclusion Self-Contained Captions**:
    - **Sentence 1 (Bold takeaway)**: `\textbf{One-sentence core conclusion that stands alone.}`
