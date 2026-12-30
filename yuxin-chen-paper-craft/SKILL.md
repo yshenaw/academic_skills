@@ -92,7 +92,11 @@ Never exile all figures to a late `Numerical Experiments` section. Embed experim
 
 ## Part C: Visual Style Catalog — Defined by Style + Original Reference PDFs
 
-Visual style in this skill is defined by **Style Taxonomy + 12 Original Yuxin Chen Reference PDFs** in `./resources/diagram_refs/` (spanning 7 papers across nonconvex estimation, matrix factorization, statistical inference, and RL). **Always pick the matching family and visually inspect its reference PDF(s) before drawing** (whether rendering in TikZ, SVG, Illustrator, Keynote, or Matplotlib):
+Visual style in this skill is defined by **Style Taxonomy + 14 Original Yuxin Chen Reference PDFs** in `./resources/diagram_refs/` (spanning 7 papers across nonconvex estimation, matrix factorization, statistical inference, and RL).
+
+> **Hard Rule — Math-First, Style-Second**: First extract the **exact mathematical objects and proof steps** of your own paper (e.g., exact algorithm schedule, exact intermediate quantity, exact contraction/coupling event). Borrow ONLY Yuxin Chen's visual restraint (clean white canvas, borderless layout, diagonal-hatched regions, golden chevrons, chunky dashed arrows, crisp LaTeX symbols)—**never** distort your paper's proof into an unrelated geometry (e.g., never force a discrete game or automaton proof into an incoherence diamond or a fake red row-deletion line just to imitate a reference PDF).
+
+**Always pick the matching family and visually inspect its reference PDF(s) before drawing** (whether rendering in TikZ, SVG, Illustrator, Keynote, or Matplotlib):
 
 | Visual Family | Original Reference PDFs (`./resources/diagram_refs/`) | Visual DNA (What to Match) | Best Used For |
 | :--- | :--- | :--- | :--- |
