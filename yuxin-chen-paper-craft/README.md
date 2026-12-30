@@ -5,10 +5,8 @@ A self-contained Agent Skill for drafting and polishing theoretical ML, statisti
 ## Contents
 - `SKILL.md` — Complete writing, experiment placement, figure craft, and diagram instructions.
 - `resources/yuxin_chen_15k_corpus.txt` — 15.8k-word Pre-AI golden corpus extracted from 5 Yuxin Chen papers and tagged by `[INTRO/SURPRISE]`, `[FORMULATION/METHOD]`, `[MAIN_RESULTS]`, `[PROOF_ARCH]`, and `[NUMERICAL]`.
-- `resources/yuxin_chen_exemplars.md` — 12 concrete Few-Shot exemplars (3 paired Logic Card → Prose, 2 authentic Table 1 LaTeX templates, 4 verbatim figure captions + plot recipes, and 3 conceptual/proof diagram recipes).
-- `resources/diagram_refs/` — 5 original Yuxin Chen conceptual diagram PDFs (`incoherence_ball.pdf`, `Unregularized_convergence.pdf`, `LOO_illustration.pdf`, `loo_revised.pdf`, `independence_region_2D.pdf`) as multimodal visual Few-Shot references.
-- `resources/yuxin_true_intuition_example.html` — Ready-to-open pure vector SVG example applying Yuxin Chen's axis-free visual grammar to a 1×3 intuition triptych.
-- `scripts/plot_principle_diagrams_example.py` — Ready-to-run Matplotlib script generating 1×2 vector PDF diagrams.
+- `resources/yuxin_chen_exemplars.md` — 14 concrete Few-Shot exemplars (Logic Card → Prose, Table 1 LaTeX templates, verbatim captions, diagram recipes, and Theorem templates).
+- `resources/diagram_refs/` — **12 original Yuxin Chen figure & diagram PDFs** spanning all 7 visual families (geometric regions/trajectories, colored-tile matrices, growing-epoch chevron timelines, layered graphs, zoom-in phase portraits, semilog/log-log curves, and Q-Q calibration plots) as multimodal visual Few-Shot references.
 - `scripts/style_lint.ps1` — Deterministic local PowerShell linter (checks word length, sentence rhythm, active `We/our` agency, 0 em-dashes, 0 participial tails, 0 AI hype adverbs; automatically strips LaTeX `table`/`figure`/`equation` environments).
 
 ## Installation

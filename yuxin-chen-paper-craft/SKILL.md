@@ -18,12 +18,13 @@ description: >-
 
 ---
 
-## Step 1: Load the Golden Corpus & Few-Shot Exemplars Once (Prefix-Cache Friendly)
+## Step 1: Load the Golden Corpus, Exemplars & Visual Reference Catalog
 
-Before drafting or rewriting, read BOTH files in `./resources/` once so the static prefix stays in KV cache across subsections:
+Before drafting or rewriting prose, read BOTH text files in `./resources/` once so the static prefix stays in KV cache across subsections:
 1. [yuxin_chen_15k_corpus.txt](./resources/yuxin_chen_15k_corpus.txt) (~15.8k words, tagged by `[INTRO/SURPRISE]`, `[FORMULATION/METHOD]`, `[MAIN_RESULTS]`, `[PROOF_ARCH]`, `[NUMERICAL]` across 5 Pre-AI Yuxin Chen papers).
-2. [yuxin_chen_exemplars.md](./resources/yuxin_chen_exemplars.md) (**12 concrete Few-Shot exemplars**: 3 paired `Logic Card → Prose` examples with strong active `We/our`, 2 authentic Yuxin Chen `Table 1` LaTeX templates, 4 verbatim figure captions + plot recipes, and 3 conceptual/proof-architecture diagram recipes).
-- For runnable Matplotlib code generating Yuxin Chen-style 1×2 vector principle diagrams, see [plot_principle_diagrams_example.py](./scripts/plot_principle_diagrams_example.py).
+2. [yuxin_chen_exemplars.md](./resources/yuxin_chen_exemplars.md) (**14 concrete Few-Shot exemplars**: 3 paired `Logic Card → Prose` examples, 2 authentic Yuxin Chen `Table 1` LaTeX templates, 4 verbatim figure captions, 3 diagram recipes, and 2 Theorem templates).
+
+Before drawing **any** figure or conceptual diagram, do **NOT** rely on hardcoded plotting scripts—instead, select the matching visual family from **Part C** below and **visually read its original Yuxin Chen reference PDF(s) in `./resources/diagram_refs/`** using your file-reading tool so you match his exact visual language directly.
 
 ---
 
@@ -89,44 +90,24 @@ Never exile all figures to a late `Numerical Experiments` section. Embed experim
 
 ---
 
-## Part C: Publication-Grade Data Plots & Conceptual Proof Diagrams (思路图)
+## Part C: Visual Style Catalog — Defined by Style + Original Reference PDFs
 
-### 1. Data Plots & Self-Contained Captions
-- **Layout**: **1×2 or 1×3 horizontal strips** (`6.5–6.75 in × 2.1–2.5 in`), white background, thin dashed gridlines, Computer Modern math font (`mathtext.fontset="cm"`), exact LaTeX notation on axes, colorblind-safe Okabe-Ito lines (`#0072B2`, `#D55E00`, `#009E73`, `#222222`, `#7F7F7F`), exported as vector PDF (`pdf.fonttype = 42`).
-- **2-Sentence Caption Formula**:
-  - *Sentence 1*: `(a) [Exact math quantity] vs. [X-axis], and (b) [Quantity 2] vs. [X-axis], plotted semilogarithmically / in a log-log plot.`
-  - *Sentence 2*: `The results are reported for [all exact parameters], averaged over [N] independent trials.`
+Visual style in this skill is defined by **Style Taxonomy + 12 Original Yuxin Chen Reference PDFs** in `./resources/diagram_refs/` (spanning 7 papers across nonconvex estimation, matrix factorization, statistical inference, and RL). **Always pick the matching family and visually inspect its reference PDF(s) before drawing** (whether rendering in TikZ, SVG, Illustrator, Keynote, or Matplotlib):
 
-```python
-import matplotlib.pyplot as plt
-plt.rcParams.update({
-    "font.family": "serif", "mathtext.fontset": "cm", "font.size": 9,
-    "axes.titlesize": 9.5, "axes.labelsize": 9, "xtick.labelsize": 8,
-    "ytick.labelsize": 8, "legend.fontsize": 8, "axes.spines.top": False,
-    "axes.spines.right": False, "axes.grid": True, "grid.alpha": 0.28,
-    "grid.linestyle": "--", "lines.linewidth": 1.8, "lines.markersize": 4.5,
-    "pdf.fonttype": 42, "ps.fonttype": 42, "savefig.bbox": "tight", "savefig.pad_inches": 0.03,
-})
-```
+| Visual Family | Original Reference PDFs (`./resources/diagram_refs/`) | Visual DNA (What to Match) | Best Used For |
+| :--- | :--- | :--- | :--- |
+| **1. Axis-Free Geometric Region & Trajectory** | `incoherence_ball.pdf`, `Unregularized_convergence.pdf`, `LOO_illustration.pdf`, `implicit_reg.pdf`, `independence_region_2D.pdf` | Pure white canvas, **zero axes/ticks/English sentences**; 45° diagonal hatched fill (light blue `#9DC3E6` or peach `#F4B183`) + thick dashed boundary circles/lines (`#5B9BD5` / `#ED7D31`) + chunky dashed orange/crimson/black arrows + big black dot + **3–5 giant bold LaTeX symbols only** | Good geometric regions, iterate lock-in vs. escape, leave-one-out / coupled trajectories |
+| **2. Concrete Colored-Tile Matrix / Lookup-Table** | `pr_leave_one_out.pdf`, `loo_revised.pdf` | Warm orange square-tile grid (`#FBE5D6 → #C55A11`) + dark slate vector + sky-blue vector with **actual small integers inside tiles (`1, -3, 2, -1, 4`)** + bold red `#FF0000` strikethrough/slice line | Leave-one-out data construction, lookup tables, matrix/vector transformations |
+| **3. Growing-Epoch Chevron Timeline** | `epoch-illu6.pdf` | **Growing golden-yellow chevron blocks (`#FFC000`)** separated by crisp black chevron-cap update boundaries `>` + clean curly underbraces (`epoch m=1, 2, 3, ...`) + single minimal boxed legend underneath | Multi-epoch / block protocols, variance-reduced stages, periodic read/freeze schedules |
+| **4. Clean Layered Graph / Network** | `linear_2nn.pdf` | Flat pastel circles (sky blue `#5B9BD5`, soft green `#A9D18E`, soft peach `#F4B183`), dashed gray arrows, clean serif layer labels underneath, bold math symbols on top | Shallow/structured networks, bipartite/layered interaction protocols |
+| **5. Annotated Phase-Portrait with Zoom-In Inset** | `intro_scatter.pdf` | **Data + concept hybrid**: closed 4-sided thin box axes + real curve with `+` markers + **orange directional arrowheads overlaid directly on the curve** + dashed blue callout arrows (`saddle points`, `global minimizer`) + **zoomed-in inset box** in corner | Multi-stage dynamics, saddle escape, 2D strategy/state trajectories |
+| **6. High-Contrast Multi-Curve Semilog / Log-Log** | `intro_SNR.pdf`, `analysis_trend_real_data.pdf` | Closed 4-sided thin gray box axes, large Computer Modern LaTeX axis labels (`$t:\text{iteration count}$`), thick smooth curves (`lw >= 2`), **borderless transparent legend** in whitespace | Intro Numerical Surprise, multi-norm scaling, lemma-level LOO/gap verification |
+| **7. Q-Q Calibration & Minimal 1D Function** | `qqplot_T_12.pdf`, `regularity-example.pdf` | Blue `+` empirical quantiles hugging red dash-dot $45^\circ$ line (Q-Q); or single clean blue curve on minimal black arrow axes with 3 labels (`x, f(x), x_opt=0`) | Asymptotic normality / CI calibration; 1D nonconvex/regularity intuition |
 
-### 2. Conceptual & Proof-Architecture Diagrams (思路图 / Intuition Diagrams) — Yuxin Chen's REAL Visual DNA
-
-Before drawing any conceptual or proof-architecture diagram, **visually inspect the 5 original Yuxin Chen reference PDFs bundled in `./resources/diagram_refs/`** (`incoherence_ball.pdf`, `Unregularized_convergence.pdf`, `LOO_illustration.pdf`, `loo_revised.pdf`, `independence_region_2D.pdf`) and follow his exact Keynote/Illustrator/TikZ minimalist visual grammar:
-
-1. **ZERO Axes, ZERO Ticks, ZERO Frame Borders, ZERO English Sentences Inside the Figure**:
-   - Float pure geometric shapes directly on a clean white canvas.
-   - Put **only 3–5 giant, bold serif LaTeX math symbols** per panel ($\bm{x}^\natural, \bm{x}^0, \bm{x}^1, \{\bm{x}^t\}, \{\bm{x}^{t,(l)}\}, \bm{a}_l, p(t,c), \Delta c, \Delta p$). All verbal explanation belongs in the LaTeX `\caption{...}`.
-2. **Exact Yuxin Chen Color & Texture Palette**:
-   - **Good / feasible region**: **45° diagonal light-blue hatched stripes (`#9DC3E6`)** (or soft periwinkle `#A9C4E4`) bounded by **thick dashed sky-blue circles or lines (`#5B9BD5`)**.
-   - **Original iterate trajectory**: **chunky dashed orange arrows (`#ED7D31`)** starting from a solid orange dot.
-   - **Auxiliary / perturbed / forbidden trajectory**: **chunky dashed crimson-red arrows (`#C00000`)** starting from a solid crimson dot.
-   - **Optimum / equilibrium**: one **large solid black dot** (`#000000`) + giant bold LaTeX symbol ($\bm{x}^\natural$ or $\bm{p}^\star$).
-   - **Matrices, datasets, or count tables** (`loo_revised.pdf`): **clean square color tiles** with white gaps (warm orange shades `#FBE5D6 / #F4B183 / #ED7D31 / #C55A11`, sky-blue `#5B9BD5` for highlighted vectors/bands, pale gray `#EDEDED` + one **bold red `#FF0000` strikethrough/slice line**).
-3. **3 Signature Archetypes**:
-   - **Archetype 1 — Good-Region & Escape/Lock-In (`incoherence_ball.pdf`, `Unregularized_convergence.pdf`)**: Concentric dashed sky-blue circles + hatched good region around black dot $\bm{x}^\natural$; chunky dashed orange/crimson arrows stepping in or escaping.
-   - **Archetype 2 — Coupled Trajectories (`LOO_illustration.pdf`)**: Diagonal hatched corridor + two chunky dashed trajectories (orange original + crimson auxiliary) hugging tightly together inside the corridor.
-   - **Archetype 3 — Colored-Tile Matrix / Lookup-Table Slice (`loo_revised.pdf`)**: Square tile grid for matrix/table + bold red slice/drop line highlighting the exact row/column analyzed.
-- **Tooling**: Export crisp vector PDF/SVG via **TikZ, Keynote/Illustrator/Figma, SVG, or axis-free Matplotlib** (see `./resources/yuxin_true_intuition_example.html` and `./scripts/plot_principle_diagrams_example.py`). Never use raster AI image generators for math diagrams.
+### Caption Formula (Self-Contained 2-Sentence Standard)
+- *Sentence 1*: `(a) [Exact math quantity or mechanism] vs. [X-axis / panel description], and (b) [Panel 2], plotted semilogarithmically / in a log-log plot` (for data plots) or describing each geometric/chevron/tile element (for intuition diagrams).
+- *Sentence 2* (for data plots): `The results are reported for [all exact parameters], averaged over [N] independent trials.`
+- **Tooling**: Always export crisp vector PDF/SVG (`pdf.fonttype = 42` if using Matplotlib; never use raster AI image generators for math diagrams).
 
 ---
 
