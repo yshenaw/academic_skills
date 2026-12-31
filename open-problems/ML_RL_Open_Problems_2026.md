@@ -19,7 +19,7 @@
 | 编号 | 课题名称 | 核心产出形态 | 2026.12 查重状态 |
 | :---: | :--- | :--- | :--- |
 | **#1** | 光滑凸 GD 步长加速的精确最优指数 $\alpha^*$ | 精确指数上/下界 | ✅ 确认开放 |
-| **#2** | 两层 MLP 学多指标模型下 Muon vs. GD/Adam 的严格分离 | 样本/泛化阶数分离 | ✅ 已避开齐次隐式偏置 |
+| **#2** | 异质 Hessian（Heterogeneous Hessian）下 Muon vs. Adam / GD 的严格复杂度分离 | 精确几何与迭代复杂度分离 | ✅ 已避开齐次隐式偏置 |
 | **#3** | 离散/掩码扩散模型（Discrete Diffusion）的精确查询复杂度与结构自适应 | 精确上下界（摆脱序列长度 $L$ 诅咒） | ✅ 避开连续扩散已结题区 |
 | **#4** | $s$-Rectangular 及结构化非矩形 RMDP 的紧凑 LP/SDP 表示与二分边界 | 多面体表示 + 二分定理 | ✅ 确认开放 |
 | **#5** | Model-Free RL 在 $O(SAH)$ 空间限制下的零 Burn-in / 空间-样本下界 | 零 burn-in 或空间下界 | ✅ 确认开放 |
@@ -50,14 +50,19 @@
 
 ---
 
-#### #2. 两层 MLP 学习多指标模型下 Muon vs. GD/Adam 的严格阶数分离
+#### #2. 异质 Hessian（Heterogeneous Hessian）下 Muon vs. Adam 的全局复杂度严格分离定理
 * **Formal Setup**：
-  设样本 $(x_i, y_i)_{i=1}^n$ 独立同分布生成，其中 $x_i \sim \mathcal{N}(0, \Sigma)$（$\Sigma \in \mathbb{R}^{d\times d}$ 可为各向同性 $I_d$ 或条件数为 $\kappa$ 的病态协方差），标签满足多指标模型 $y_i = \sum_{j=1}^r a_j \sigma(\langle w_j^*, x_i\rangle) + \epsilon_i$（$r \ll d$，$\sigma$ 为 ReLU 或 Hermite 信息指数为 $k^*$ 的多项式激活）。使用两层 MLP $f_{W,a}(x) = \sum_{m=1}^M a_m \sigma(\langle w_m, x\rangle)$，对比标准欧氏梯度下降（GD）、坐标符号梯度（SignGD / Adam）与矩阵谱正交化更新（Muon：$W_{t+1} = W_t - \eta \, \mathrm{Polar}(G_t)$，其中 $\mathrm{Polar}(G) = U V^\top$ 为矩阵极因子）。
+  考虑矩阵变量优化问题 $\min_{W \in \mathbb{R}^{d_1 \times d_2}} f(W)$，其中目标函数 $f$ 的 Hessian 算子 $\mathcal{H}(W) = \nabla^2 f(W)$ 属于具有**异质谱结构（heterogeneous Hessian）**的函数类 $\mathcal{F}_{\text{het}}$（例如：带 Kronecker / 近似块对角异质曲率 $\mathcal{H} \approx \sum_k A_k \otimes B_k$、强各向异性头部-尾部谱、以及特征基与坐标轴不对齐的旋转/非对角耦合）。对比三种一阶优化器在最优调参下的**全局（trajectory-level）迭代与随机样本复杂度**：
+  * **GD**（欧氏 $\ell_2$ 几何）；
+  * **SignGD / Adam**（逐坐标 $\ell_\infty$ 对角预条件）；
+  * **Muon**（矩阵谱范数 / Schatten-$\infty$ 几何，$W_{t+1} = W_t - \eta \, \mathrm{Polar}(G_t)$）。
 * **Known Bounds (2026 SOTA)**：
-  * Ma–Huang–Chi–Chen（`arXiv:2601.13474`, 2026.01）在**线性模型**（矩阵分解、线性 Transformer）上证明了 Muon 的条件数无关线性收敛；
-  * **已做掉（避坑）**：Gronich & Vardi（ICML 2026, `arXiv:2602.16340`）已证光滑齐次网络上 Muon 渐近收敛至 spectral-norm max-margin KKT 点；Hübler et al.（`arXiv:2606.14560`）做了重尾噪声下的优化复杂度。
+  * **结构与局部视角**：Shen et al.（`arXiv:2505.23737`）首次分析了 Muon 利用低秩与近似块对角 Hessian 的收敛性；Wang et al.（2026.06, *Why Muon Outperforms Adam: A Curvature Perspective*）与 Wu et al.（2026.08, *Spectral Allocation*）分别从局部二阶方向锐度（NDS）与动量谱分配角度给出了**局部/单步**解释，但缺乏全局轨迹级上下界分离；
+  * **特定线性模型与随机收敛**：Ma–Huang–Chi–Chen（`arXiv:2601.13474`）在矩阵分解与线性 Transformer 上证出条件数无关收敛；Chang et al.（`arXiv:2509.15816`）给出方差缩减版 Muon-MVR2 的 $\tilde{O}(T^{-1/3})$ 速率；Sato et al.（`arXiv:2507.01598`）分析了 critical batch size；
+  * **已做掉（避坑）**：Gronich & Vardi（ICML 2026, `arXiv:2602.16340`）已证光滑齐次网络上 Muon 渐近收敛至 spectral-norm max-margin KKT 点。
 * **Exact Open Question**：
-  在两层 MLP 学习上述多指标模型时，严格证明 Muon 与 GD / SignGD 之间存在**非渐近样本复杂度或有限样本泛化误差的阶数分离**：例如在病态协方差 $\Sigma$ 或高信息指数 $k^* \ge 2$ 下，Muon 达到 $\varepsilon$-测试风险所需的样本量 $n_{\text{Muon}}(d, \kappa, k^*, \varepsilon)$ 是否严格小一个关于 $d$ 或 $\kappa$ 的多项式因子于 $n_{\text{GD}}$ / $n_{\text{Adam}}$？
+  1. **全局严格分离定理（上界 vs. 下界）**：针对具有异质非对角/块耦合 Hessian 的明确函数类 $\mathcal{F}_{\text{het}}$（如矩阵二次/广义线性或近似块对角非凸类），**证明 Muon 的全局迭代复杂度上界严格小一个关于条件数 $\kappa$ 或维度 $\text{poly}(d_1, d_2)$ 的多项式因子于任意调参的 Adam / SignGD 的严格下界**；同时刻画反面——在什么「轴对齐对角异质」结构下 Adam 严格优于 Muon，给出两者的精确 Hessian 几何分界线；
+  2. **异质 Hessian + 异质随机噪声下的信息论下界**：在同时存在块异质曲率与逐神经元异质随机噪声时，严格证明纯 Muon 与纯 Adam 各自存在不可避免的复杂度下界（从理论上刻画 NAMO / AdaMuon 类混合预条件器的最优性边界）。
 
 ---
 
